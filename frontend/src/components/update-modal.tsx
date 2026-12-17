@@ -24,106 +24,73 @@ export function UpdateModal(props: UpdateModalProps) {
 
 	useEffect(() => {
 		if (!isOpen) return
-
-		const onKeyDown = (e: KeyboardEvent) => {
+		const handler = (e: KeyboardEvent) => {
 			if (e.key === 'Escape') {
 				e.preventDefault()
 				setIsUpdateModalOpen(false)
 			}
 		}
-
-		window.addEventListener('keydown', onKeyDown)
-		return () => {
-			window.removeEventListener('keydown', onKeyDown)
-		}
+		window.addEventListener('keydown', handler)
+		return () => window.removeEventListener('keydown', handler)
 	}, [isOpen, setIsUpdateModalOpen])
 
 	return (
-		<div id='update-overlay' data-open={overlayOpenAttr}>
-			<div className='update-modal'>
-				<main className='update-main'>
-					<div className='update-inner-scroll'>
-						<div className='update-animate'>
-							<button
-								className='update-back-btn'
-								type='button'
-								onClick={() => setIsUpdateModalOpen(false)}
-							>
-								<svg
-									xmlns='http://www.w3.org/2000/svg'
-									width='12'
-									height='12'
-									viewBox='0 0 24 24'
-									fill='none'
-									stroke='currentColor'
-									strokeWidth='2'
-									strokeLinecap='round'
-									strokeLinejoin='round'
-								>
-									<path d='m15 18-6-6 6-6'></path>
-								</svg>
-								<span>Back to installer</span>
-							</button>
+		<div className='dialog' data-open={overlayOpenAttr}>
+			<div className='dialog-backdrop' onClick={() => setIsUpdateModalOpen(false)} />
 
-							<div className='card update-card'>
-								<div className='card-header update-card-header'>
-									<div>
-										<div className='card-title update-title'>New version available Installer</div>
-									</div>
-								</div>
+			<div className='dialog-panel' role='dialog' aria-modal='true'>
+				<div className='dialog-header'>
+					<h2 className='dialog-title'>Installer update available</h2>
+					<button
+						className='dialog-close'
+						type='button'
+						onClick={() => setIsUpdateModalOpen(false)}
+						aria-label='Close'
+					>
+						<svg width='13' height='13' viewBox='0 0 24 24' fill='none' stroke='currentColor' strokeWidth='1.5' strokeLinecap='round'>
+							<path d='m18 6-12 12M6 6l12 12' />
+						</svg>
+					</button>
+				</div>
 
-								<div className='divider'></div>
-
-								<div className='left-pane update-body-margin'>
-									<div className='update-body'>
-										<div>
-											<div className='update-section-label'>Version</div>
-											<div className='update-section-block'>
-												<div className='update-row'>
-													<span className='update-label'>Current</span>
-													<span className='update-value mono'>
-														{updateInfo?.currentVersion || 'unknown'}
-													</span>
-												</div>
-												<div className='update-row'>
-													<span className='update-label'>Latest</span>
-													<span className='update-value mono'>
-														{updateInfo?.latestVersion || 'unknown'}
-													</span>
-												</div>
-											</div>
-										</div>
-
-										<div>
-											<div className='update-section-label'>Installer</div>
-											<div className='update-section-block'>
-												<div className='update-row'>
-													<span className='update-label'>File</span>
-													<span className='update-value mono'>
-														{updateInfo?.assetName || 'not resolved'}
-													</span>
-												</div>
-											</div>
-										</div>
-
-										<div className='update-actions'>
-											<button
-												type='button'
-												className='next-btn'
-												onClick={runUpdateInstallFlow}
-												disabled={
-													isInstallingUpdate || !updateInfo?.assetUrl || installState === 'running'
-												}
-											>
-												<span>{isInstallingUpdate ? 'Updating…' : 'Download'}</span>
-											</button>
-										</div>
-									</div>
-								</div>
+				<div className='dialog-body'>
+					<div>
+						<div className='dialog-section-title'>Version</div>
+						<div className='dialog-card'>
+							<div className='dialog-row'>
+								<span className='dialog-row-label'>Current</span>
+								<span className='value-tag'>{updateInfo?.currentVersion || '—'}</span>
+							</div>
+							<div className='dialog-row'>
+								<span className='dialog-row-label'>Latest</span>
+								<span className='value-tag'>{updateInfo?.latestVersion || '—'}</span>
 							</div>
 						</div>
 					</div>
-				</main>
+
+					<div>
+						<div className='dialog-section-title'>Package</div>
+						<div className='dialog-card'>
+							<div className='dialog-row'>
+								<span className='dialog-row-label'>File</span>
+								<span className='value-tag'>{updateInfo?.assetName || '—'}</span>
+							</div>
+						</div>
+					</div>
+				</div>
+
+				<div className='dialog-actions'>
+					<button
+						type='button'
+						className='btn btn--primary'
+						onClick={runUpdateInstallFlow}
+						disabled={
+							isInstallingUpdate || !updateInfo?.assetUrl || installState === 'running'
+						}
+					>
+						{isInstallingUpdate ? 'Updating…' : 'Download update'}
+					</button>
+				</div>
 			</div>
 		</div>
 	)
