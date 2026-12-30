@@ -32,7 +32,7 @@ func main() {
   err := wails.Run(&options.App{
     Title:  "Void Presence Installer",
     Width:  680,
-    Height: 444,
+    Height: 500,
     Frameless: true,
 		DisableResize: true,
     AssetServer: &assetserver.Options{

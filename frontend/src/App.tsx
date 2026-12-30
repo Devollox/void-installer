@@ -40,20 +40,20 @@ function App() {
 							setModeInstall={state.setModeInstall}
 							setModeRemove={state.setModeRemove}
 						/>
-
-						<ProgressPanel
-							mode={state.mode}
-							isInstallingUpdate={state.isInstallingUpdate}
-							progress={state.progress}
-							progressLabel={state.progressLabel}
-							removeStatus={state.removeStatus}
-							installState={state.installState}
-							nextButtonLabel={state.nextButtonLabel}
-							handleNextClick={state.handleNextClick}
-						/>
 					</div>
 				</div>
 			</div>
+
+			<ProgressPanel
+				mode={state.mode}
+				isInstallingUpdate={state.isInstallingUpdate}
+				progress={state.progress}
+				progressLabel={state.progressLabel}
+				removeStatus={state.removeStatus}
+				installState={state.installState}
+				nextButtonLabel={state.nextButtonLabel}
+				handleNextClick={state.handleNextClick}
+			/>
 
 			<UpdateModal
 				isOpen={state.isUpdateModalOpen}
