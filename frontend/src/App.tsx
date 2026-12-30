@@ -10,42 +10,33 @@ function App() {
 	const state = useInstaller()
 
 	return (
-		<div className='AppRoot'>
-			<div className='installer-shell'>
-				<Header statusLabel={state.statusLabel} statusDotClass={state.statusDotClass} />
+		<div className='app'>
+			<Header statusLabel={state.statusLabel} statusDotClass={state.statusDotClass} />
 
-				<div className='installer-main'>
-					<div className='left-pane'>
+			<div className='app-body'>
+				<div className='app-content'>
+					<div className='installer-page'>
+						<div className='page-heading'>
+							<h1>Setup Void Presence</h1>
+							<p>
+								Install the <strong>latest release</strong>, or remove an existing installation.
+							</p>
+						</div>
+
 						<Version
 							mode={state.mode}
 							isInstallingUpdate={state.isInstallingUpdate}
-							progress={state.progress}
-							progressLabel={state.progressLabel}
-							removeStatus={state.removeStatus}
 							releaseVersion={state.releaseVersion}
 							isFetching={state.isFetching}
 							installState={state.installState}
 							handleRefreshClick={state.handleRefreshClick}
-							nextButtonLabel={state.nextButtonLabel}
-							handleNextClick={state.handleNextClick}
+							removePath={state.removePath}
 						/>
 
 						<ModeSelector
 							mode={state.mode}
 							installState={state.installState}
 							isInstallingUpdate={state.isInstallingUpdate}
-							downloadPath={state.downloadPath}
-							removeStatus={state.removeStatus}
-							hasUpdate={state.hasUpdate}
-							updateInfo={
-								state.updateInfo
-									? {
-											currentVersion: state.updateInfo.currentVersion,
-											latestVersion: state.updateInfo.latestVersion,
-										}
-									: null
-							}
-							removePath={state.removePath}
 							setModeInstall={state.setModeInstall}
 							setModeRemove={state.setModeRemove}
 						/>
@@ -56,26 +47,23 @@ function App() {
 							progress={state.progress}
 							progressLabel={state.progressLabel}
 							removeStatus={state.removeStatus}
-							releaseVersion={state.releaseVersion}
-							isFetching={state.isFetching}
 							installState={state.installState}
-							handleRefreshClick={state.handleRefreshClick}
 							nextButtonLabel={state.nextButtonLabel}
 							handleNextClick={state.handleNextClick}
 						/>
 					</div>
 				</div>
-
-				<UpdateModal
-					isOpen={state.isUpdateModalOpen}
-					overlayOpenAttr={state.overlayOpenAttr}
-					updateInfo={state.updateInfo}
-					isInstallingUpdate={state.isInstallingUpdate}
-					installState={state.installState}
-					setIsUpdateModalOpen={state.setIsUpdateModalOpen}
-					runUpdateInstallFlow={state.runUpdateInstallFlow}
-				/>
 			</div>
+
+			<UpdateModal
+				isOpen={state.isUpdateModalOpen}
+				overlayOpenAttr={state.overlayOpenAttr}
+				updateInfo={state.updateInfo}
+				isInstallingUpdate={state.isInstallingUpdate}
+				installState={state.installState}
+				setIsUpdateModalOpen={state.setIsUpdateModalOpen}
+				runUpdateInstallFlow={state.runUpdateInstallFlow}
+			/>
 		</div>
 	)
 }

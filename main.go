@@ -1,17 +1,17 @@
 package main
 
 import (
-  "context"
-  "embed"
-  "log"
+	"context"
+	"embed"
+	"log"
 
-  "local/void-installer/internal/installer"
-  "local/void-installer/internal/installer_paths"
-  "local/void-installer/internal/updates"
+	"local/void-installer/internal/installer"
+	"local/void-installer/internal/installer_paths"
+	"local/void-installer/internal/updates"
 
-  "github.com/wailsapp/wails/v2"
-  "github.com/wailsapp/wails/v2/pkg/options"
-  "github.com/wailsapp/wails/v2/pkg/options/assetserver"
+	"github.com/wailsapp/wails/v2"
+	"github.com/wailsapp/wails/v2/pkg/options"
+	"github.com/wailsapp/wails/v2/pkg/options/assetserver"
 )
 
 //go:embed all:frontend/dist
@@ -32,7 +32,7 @@ func main() {
   err := wails.Run(&options.App{
     Title:  "Void Presence Installer",
     Width:  680,
-    Height: 472,
+    Height: 444,
     Frameless: true,
 		DisableResize: true,
     AssetServer: &assetserver.Options{

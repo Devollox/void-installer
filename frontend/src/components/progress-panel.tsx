@@ -6,10 +6,7 @@ interface ProgressPanelProps {
 	progress: number
 	progressLabel: string
 	removeStatus: string
-	releaseVersion: string
-	isFetching: boolean
 	installState: string
-	handleRefreshClick: () => void
 	nextButtonLabel: string
 	handleNextClick: () => void
 }
@@ -26,37 +23,41 @@ export function ProgressPanel(props: ProgressPanelProps) {
 		handleNextClick,
 	} = props
 
-	const isInstallingApp = mode === 'install' && installState === 'running'
-	const showInstallProgress = isInstallingApp || isInstallingUpdate
+	const isRunning = installState === 'running' || isInstallingUpdate
+	const showProgress = (mode === 'install' && isRunning) || isInstallingUpdate
+	const removeDone = mode === 'remove' && removeStatus !== 'Idle'
+	const danger = mode === 'remove'
 
 	return (
-		<div className='wrapper-block-progress'>
-			{showInstallProgress && (
-				<div className='progress-block'>
-					<div className='progress-header'>
-						<span>install progress</span>
-						<span className='progress-percent'>{`${progress}%`}</span>
+		<div className='installer-footer'>
+			{showProgress && (
+				<div className='progress'>
+					<div className='progress-meta'>
+						<span className='progress-label'>
+							{isInstallingUpdate ? 'Update progress' : 'Install progress'}
+						</span>
+						<span className='progress-pct'>{progress}%</span>
 					</div>
-					<div className='progress-bar'>
-						<div
-							className='progress-fill'
-							style={{
-								width: `${progress}%`,
-							}}
-						/>
+					<div className='progress-track'>
+						<div className='progress-fill' style={{ width: `${progress}%` }} />
 					</div>
-					<div className='progress-label'>{progressLabel}</div>
+					<div className='progress-sub'>{progressLabel}</div>
 				</div>
 			)}
 
-			<div className='footer-row'>
+			{!showProgress && removeDone && <div className='progress-sub'>{removeStatus}</div>}
+
+			<div className='footer-bar'>
+				<span className='footer-note'>
+					{mode === 'remove' && !removeDone ? 'Removal targets the detected install location.' : ''}
+				</span>
 				<button
-					className='next-btn'
+					className={danger ? 'btn btn--danger' : 'btn btn--primary'}
 					type='button'
 					onClick={handleNextClick}
-					disabled={installState === 'running' || isInstallingUpdate}
+					disabled={isRunning}
 				>
-					<span>{nextButtonLabel}</span>
+					{nextButtonLabel}
 				</button>
 			</div>
 		</div>
